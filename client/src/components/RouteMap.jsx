@@ -33,8 +33,8 @@ export default function RouteMap({ op, route, dir, boardSeq, alightSeq }) {
   useEffect(() => {
     if (map.current || !mapEl.current) return;
     const m = L.map(mapEl.current, { center: [22.32, 114.17], zoom: 11, zoomControl: true });
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-      maxZoom: 19, attribution: '&copy; OpenStreetMap contributors &copy; CARTO'
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
     }).addTo(m);
     layers.current.stops = L.layerGroup().addTo(m);
     layers.current.line = L.layerGroup().addTo(m);
