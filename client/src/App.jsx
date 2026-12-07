@@ -1,6 +1,6 @@
 import React, { useState, useCallback, useEffect, useRef } from 'react';
 import { api } from './api.js';
-import { RefreshIcon, BuildingIcon, CheckIcon, InfoIcon, WarnIcon, UpIcon } from './icons.jsx';
+import { RefreshIcon, BuildingIcon, CheckIcon, InfoIcon, WarnIcon, UpIcon, SunIcon, BusIcon, TrainIcon } from './icons.jsx';
 import WeatherCard from './components/WeatherCard.jsx';
 import TrafficCard from './components/TrafficCard.jsx';
 import TransportCards from './components/TransportCards.jsx';
@@ -10,9 +10,9 @@ import BusBoardCard from './components/BusBoardCard.jsx';
 import MtrSchematicMap from './components/MtrSchematicMap.jsx';
 
 const PAGES = [
-  { id: 'home', label: '生活資訊' },
-  { id: 'bus', label: '巴士' },
-  { id: 'mtr', label: '港鐵' }
+  { id: 'home', label: '生活資訊', Icon: SunIcon },
+  { id: 'bus', label: '巴士站牌', Icon: BusIcon },
+  { id: 'mtr', label: '港鐵路線', Icon: TrainIcon }
 ];
 
 function currentPage() {
@@ -159,31 +159,36 @@ export default function App() {
           {['#E60012','#00A040','#0860A8','#7D499D','#9C2E00','#5EB7E8','#CBD300','#F7943E','#00888E','#EB6EA5']
             .map((c) => <i key={c} style={{ background: c }} />)}
         </div>
-        <div className="app-header__brand">
-          <span className="app-header__mark" aria-hidden="true"><BuildingIcon size={28} /></span>
-          <div>
-            <p className="app-header__eyebrow">HONG KONG · 即時</p>
-            <h1>香港生活資訊</h1>
-            <p className="app-header__sub">天氣 · 交通 · 即時運輸</p>
+        <div className="app-header__top">
+          <div className="app-header__brand">
+            <span className="app-header__mark" aria-hidden="true"><BuildingIcon size={26} /></span>
+            <div>
+              <p className="app-header__eyebrow">HONG KONG · 即時生活看板</p>
+              <h1>香港生活資訊</h1>
+              <p className="app-header__sub">天文台天氣 · 交通快訊 · 巴士站牌與港鐵</p>
+            </div>
           </div>
-        </div>
-        <div className="app-header__meta">
-          {updatedText && <span className="app-header__updated">{updatedText}</span>}
-          <button className={`btn-refresh ${loading ? 'is-loading' : ''}`} type="button" onClick={refreshAll} aria-label="重新整理所有資料">
-            <RefreshIcon />
-            <span>重新整理</span>
-          </button>
+          <div className="app-header__meta">
+            {updatedText && <span className="app-header__updated">{updatedText}</span>}
+            <button className={`btn-refresh ${loading ? 'is-loading' : ''}`} type="button" onClick={refreshAll} aria-label="重新整理所有資料">
+              <RefreshIcon size={16} />
+              <span>重新整理</span>
+            </button>
+          </div>
         </div>
 
         <nav className="app-nav" aria-label="主要頁面">
-          {PAGES.map(p => (
+          {PAGES.map(({ id, label, Icon }) => (
             <button
-              key={p.id}
+              key={id}
               type="button"
-              className={`app-nav__tab ${page === p.id ? 'is-active' : ''}`}
-              aria-current={page === p.id ? 'page' : undefined}
-              onClick={() => goto(p.id)}
-            >{p.label}</button>
+              className={`app-nav__tab ${page === id ? 'is-active' : ''}`}
+              aria-current={page === id ? 'page' : undefined}
+              onClick={() => goto(id)}
+            >
+              <Icon size={17} />
+              <span>{label}</span>
+            </button>
           ))}
         </nav>
       </header>

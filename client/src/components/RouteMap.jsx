@@ -3,7 +3,7 @@ import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { api } from '../api.js';
 
-const OP_COLOR = { kmb: '#E60012', citybus: '#00A0B0' };
+const OP_COLOR = { kmb: '#D71920', citybus: '#D99B00' };
 
 // 複用既有樣式（.bus-marker__pin / .stop-marker__dot 已在 styles.css）
 const stopIcon = (color, emphasized) => L.divIcon({

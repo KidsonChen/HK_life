@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { WarnIcon, CloseIcon, CarIcon } from '../icons.jsx';
+import { WarnIcon, CloseIcon, CarIcon, ArrowIcon } from '../icons.jsx';
 
 function severity(status, type) {
   if (type === 'resolved') return 'traffic-item--ok';
@@ -56,11 +56,17 @@ export default function TrafficCard({ data, error, loading }) {
             aria-haspopup="dialog"
             title="點擊查看完整內容"
           >
-            <span className="traffic-item__road">
-              {it.category && <span className={`traffic-tag traffic-tag--${it.category}`}>{CATEGORY_LABEL[it.category] || ''}</span>}
-              {it.road}
-            </span>
-            <span className="traffic-item__status">{it.status}</span>
+            <div className="traffic-item__head">
+              <span className="traffic-item__road">
+                {it.category && <span className={`traffic-tag traffic-tag--${it.category}`}>{CATEGORY_LABEL[it.category] || ''}</span>}
+                <span className="traffic-item__title">{it.road}</span>
+              </span>
+              {it.time && <span className="traffic-item__time">{it.time}</span>}
+            </div>
+            <div className="traffic-item__body">
+              <span className="traffic-item__status">{it.status}</span>
+              <span className="traffic-item__arrow" aria-hidden="true"><ArrowIcon size={16} /></span>
+            </div>
           </button>
         ))}
       </div>

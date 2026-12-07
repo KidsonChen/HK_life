@@ -107,5 +107,20 @@ const InfoIcon = ({ size = 18 }) => (
   </svg>
 );
 const UpIcon = ({ size = 20 }) => svg('M12 19V5M5 12l7-7 7 7', size);
+const BusIcon = ({ size = 18 }) => (
+  <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M5 17H4a1 1 0 0 1-1-1V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v9a1 1 0 0 1-1 1h-1" />
+    <path d="M3 11h18M7 17h10" />
+    <circle cx="7.5" cy="17.5" r="1.5" />
+    <circle cx="16.5" cy="17.5" r="1.5" />
+    <path d="M8 7h8" />
+  </svg>
+);
+const SearchIcon = ({ size = 16 }) => (
+  <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <circle cx="11" cy="11" r="7" />
+    <path d="m21 21-4.3-4.3" />
+  </svg>
+);
 
-export { WeatherIcon, ArrowIcon, RefreshIcon, WarnIcon, CloseIcon, BuildingIcon, BackIcon, SunIcon, CarIcon, TrainIcon, ThermometerIcon, CheckIcon, InfoIcon, UpIcon };
+export { WeatherIcon, ArrowIcon, RefreshIcon, WarnIcon, CloseIcon, BuildingIcon, BackIcon, SunIcon, CarIcon, TrainIcon, ThermometerIcon, CheckIcon, InfoIcon, UpIcon, BusIcon, SearchIcon };
